@@ -71,6 +71,12 @@ uvicorn app.main:app --reload
 
 Әдепкі әкімші деректері `.env` ішінен оқылады. `.env.example` үшін бастапқыда `admin@example.com` және `ChangeMe123!` беріледі. Жария ортада бұл мәндерді міндетті түрде ауыстырыңыз.
 
+### Курсқа өтінім және электрондық пошта
+
+Курс карточкасындағы өтінім батырмасы аты-жөнін, email, телефон және ыңғайлы байланыс уақытын сұрайтын форманы ашады. Өтінім SQLite-ке жазылады; әкімші оны бірыңғай кіру формасымен кіріп, панельден қарап, күйін өзгерте алады. Әкімші аккаунты `ADMIN_EMAIL` және `ADMIN_PASSWORD` арқылы жасалады; әкімші үшін бөлек кіру беті немесе эндпоинт жоқ.
+
+Студентке курс, оқытушы және оқу ұзақтығы туралы растау хатын және әкімшіге өтінім хабарламасын жіберу үшін `.env` ішінде `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM_EMAIL` параметрлерін орнатыңыз. `SMTP_USE_TLS=true` қалдырыңыз. SMTP бапталмаса, өтінім дерекқорда сақталады, бірақ хат жіберілмейді. Құпиясөз ретінде пошта провайдерінің арнайы қолданба паролін пайдаланыңыз.
+
 ## API бағыттары
 
 | Әдіс | Бағыт | Құқық |
@@ -83,10 +89,12 @@ uvicorn app.main:app --reload
 | GET | `/api/courses/{id}` | Ашық |
 | POST/PATCH/DELETE | `/api/courses` және `/api/courses/{id}` | Әкімші |
 | POST | `/api/courses/{id}/enroll` | Жүйеге кірген пайдаланушы |
+| POST | `/api/applications` | Ашық, өтінімді SQLite-ке сақтайды және SMTP бапталса хаттар жібереді |
 | GET | `/api/enrollments/me` | Жүйеге кірген пайдаланушы |
 | DELETE | `/api/enrollments/{id}` | Иесі немесе әкімші |
 | GET | `/api/admin/enrollments` | Әкімші |
 | GET | `/api/admin/students` | Әкімші |
+| GET/PATCH | `/api/admin/applications` және `/api/admin/applications/{id}` | Әкімші |
 
 Swagger UI ішінде алдымен `/api/auth/login` арқылы JWT алып, `Authorize` түймесіне `Bearer <token>` енгізіңіз. Login JSON үлгісі:
 
